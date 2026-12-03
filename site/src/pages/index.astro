@@ -77,7 +77,7 @@ const { readme } = kit;
     </div>
     <div class="talos-window quick">
       <div class="talos-window__bar"><Icon name="lucide:terminal" aria-hidden="true" /><span class="talos-window__title">Terminal</span></div>
-      <div class="talos-terminal talos-terminal--wrap">{readme.commands.map((c) => <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--cmd"><span>{c}</span></span>)}</div>
+      <div class="talos-window__body"><div class="talos-terminal talos-terminal--wrap">{readme.commands.map((c) => <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--cmd"><span>{c}</span></span>)}</div></div>
     </div>
     <p>Then type:</p>
     <blockquote class="prompt" set:html={readme.prompt} />

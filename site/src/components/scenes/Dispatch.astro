@@ -17,7 +17,7 @@ const end = T + 900 + Math.max(...d.lanes.map((_, i) => i * 120 + durs[i % durs.
 <Scene id="dispatch" steps={[d.step]}>
   <div class="talos-window">
     <div class="talos-window__bar"><Icon name="lucide:terminal" aria-hidden="true" /><span class="talos-window__title">main agent · {kit.demo.project}</span></div>
-    <div class="talos-terminal talos-terminal--wrap">
+    <div class="talos-window__body"><div class="talos-terminal talos-terminal--wrap">
       <span class="talos-terminal__line talos-terminal__line--out"><span class="you">&gt;</span> <span class="a a-type" style={`--d:200ms;--t:900ms;--steps:${d.prompt.length}`}>{d.prompt}</span></span>
       <span class="talos-terminal__line a a-fade" style={`--d:${T}ms`}>● {ready} ready tasks from agent-queue.ts, {d.lanes.length - ready} lookups. {d.lanes.length} lanes, one message; each editing lane in its own worktree.</span>
       <ol class="lanes">
@@ -36,7 +36,7 @@ const end = T + 900 + Math.max(...d.lanes.map((_, i) => i * 120 + durs[i % durs.
       </ol>
       <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--dim a a-fade" style={`--d:${T + 1300}ms`}>● main lane: reads src/mail/ itself while the workers run</span>
       <span class="talos-terminal__line a a-fade" style={`--d:${end + 300}ms`}>● {d.lanes.length} reports in. "tests pass" is a claim: verifying before it reaches you.</span>
-    </div>
+    </div></div>
   </div>
   <div class="roster" id="roster">
     <p class="roster__head"><span class="label">The {kit.roster.length} typed workers</span> <span class="talos-muted">from payload/claude/agents</span></p>

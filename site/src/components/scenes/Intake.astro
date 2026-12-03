@@ -52,12 +52,12 @@ const T0 = 2000; // line appears
   </div>
   <div class="talos-window a a-fade" style={`--d:${T0 + 4600}ms`}>
     <div class="talos-window__bar"><Icon name="lucide:terminal" aria-hidden="true" /><span class="talos-window__title">agent session · read-only</span></div>
-    <div class="talos-terminal talos-terminal--wrap">
+    <div class="talos-window__body"><div class="talos-terminal talos-terminal--wrap">
       <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--cmd"><span class="a a-type" style={`--d:${T0 + 4900}ms;--t:900ms;--steps:${demo.runs.queue.cmd.length}`}>{demo.runs.queue.cmd}</span></span>
       {queue.map((l, i) => (
         <span class:list={["talos-terminal__line talos-terminal__line--out a a-fade", l.startsWith("#") ? "talos-terminal__line--dim" : "", l.includes(r.task) && "talos-terminal__line--hl"]} style={`--d:${T0 + 6000 + i * 250}ms`}>{l}</span>
       ))}
-    </div>
+    </div></div>
   </div>
   <dl class="legend">
     {kit.inline.schemaTags.map((t) => <div><dt><span class="md"><span class:list={["tag", t.tag === "#agent-ready" && "tag--ready"]}>{t.tag}</span></span></dt><dd set:html={t.meaning} /></div>)}

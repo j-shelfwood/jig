@@ -19,12 +19,12 @@ const badge: Record<string, string> = { deny: "talos-chip--critical", ask: "talo
   <div class="rtgrid">
     <div class="talos-window">
       <div class="talos-window__bar"><Icon name="lucide:activity" aria-hidden="true" /><span class="talos-window__title">weekly retro · transcripts of the last 30 days</span></div>
-      <div class="talos-terminal talos-terminal--wrap">
+      <div class="talos-window__body"><div class="talos-terminal talos-terminal--wrap">
         <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--cmd"><span class="a a-type" style={`--d:200ms;--t:900ms;--steps:${clusters.cmd.length}`}>{clusters.cmd}</span></span>
         {clusters.out.split("\n").map((l, i) => (
           <span class:list={["talos-terminal__line talos-terminal__line--out a a-fade", l.startsWith("#") && "talos-terminal__line--dim", /push/.test(l) && "talos-terminal__line--hl"]} style={`--d:${1300 + i * 250}ms`}>{l}</span>
         ))}
-      </div>
+      </div></div>
     </div>
     <div class="fix talos-chamfer a a-fade" style={`--d:${T}ms`}>
       <span class="flow"><span class="label">Recurring cluster</span><Icon name="lucide:arrow-right" aria-hidden="true" /><span class="label">fix with a destination: a hook</span></span>
@@ -36,7 +36,7 @@ const badge: Record<string, string> = { deny: "talos-chip--critical", ask: "talo
   </div>
   <div class="talos-window" id="guardrails">
     <div class="talos-window__bar"><Icon name="lucide:shield-alert" aria-hidden="true" /><span class="talos-window__title">next session · the hooks answer before the tool runs</span></div>
-    <div class="talos-terminal talos-terminal--wrap">
+    <div class="talos-window__body"><div class="talos-terminal talos-terminal--wrap">
       {r.blocks.map((b, i) => {
         const t = T + 1800 + i * 2200;
         return (
@@ -48,7 +48,7 @@ const badge: Record<string, string> = { deny: "talos-chip--critical", ask: "talo
           </div>
         );
       })}
-    </div>
+    </div></div>
   </div>
   <div class="hooks">
     <p class="label">The {kit.hooks.length} hooks, from payload/claude/settings.json</p>

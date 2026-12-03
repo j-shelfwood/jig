@@ -63,12 +63,12 @@ const render = (l: string) => { const m = mdLine(l); return { cls: `md md--${m.k
     </div>
     <div class="talos-window">
       <div class="talos-window__bar"><Icon name="lucide:terminal" aria-hidden="true" /><span class="talos-window__title">vault-lint.ts on the demo vault</span></div>
-      <div class="talos-terminal talos-terminal--wrap">
+      <div class="talos-window__body"><div class="talos-terminal talos-terminal--wrap">
         <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--cmd"><span>{demo.runs.lintBefore.cmd}</span></span>
         {lintBefore.map((l) => <span class:list={["talos-terminal__line talos-terminal__line--out", l.startsWith("stale") && "talos-terminal__line--err"]}>{l}</span>)}
         <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--cmd"><span class="a a-type" style={`--d:${T_LINT}ms;--t:800ms;--steps:${demo.runs.lintAfter.cmd.length}`}>{demo.runs.lintAfter.cmd}</span></span>
         <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--ok a a-fade" style={`--d:${T_LINT + 1000}ms`}>{demo.runs.lintAfter.out}</span>
-      </div>
+      </div></div>
     </div>
   </div>
 </Scene>

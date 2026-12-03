@@ -36,11 +36,11 @@ const pick = 2600;
     <div class="side">
       <div class="talos-window a a-fade" style={`--d:${pick + 500}ms`}>
         <div class="talos-window__bar"><Icon name="lucide:undo-2" aria-hidden="true" /><span class="talos-window__title">done without asking · reversible</span></div>
-        <div class="talos-terminal talos-terminal--wrap">
+        <div class="talos-window__body"><div class="talos-terminal talos-terminal--wrap">
           {d.done.map((x, i) => (
             <span class="talos-terminal__line talos-terminal__line--out a a-fade" style={`--d:${pick + 800 + i * 300}ms`}>✓ {x.what}<br /><span class="talos-terminal__line--dim">  undo: </span><code>{x.undo}</code></span>
           ))}
-        </div>
+        </div></div>
       </div>
       <div class="asked a a-fade" style={`--d:${pick + 1900}ms`}>
         <span class="label">Asked once, never done unasked</span>

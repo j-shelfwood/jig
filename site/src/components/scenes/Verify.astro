@@ -16,22 +16,22 @@ const verdictAt = outAt + v.output.length * 200 + 400;
   <div class="vgrid">
     <div class="talos-window">
       <div class="talos-window__bar"><Icon name="lucide:wrench" aria-hidden="true" /><span class="talos-window__title">operator report · {lane.task}</span></div>
-      <div class="talos-terminal talos-terminal--wrap">
+      <div class="talos-window__body"><div class="talos-terminal talos-terminal--wrap">
         <span class="talos-terminal__line talos-terminal__line--out">Status: Done</span>
         <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--dim">Changed: src/mail/receipt.ts, checkout/place-order.ts, checkout/receipt.test.ts</span>
         <span class="talos-terminal__line talos-terminal__line--out claim a a-flash" style={`--d:600ms;--t:1400ms`}>{v.claim}</span>
         <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--dim">Not done: none</span>
-      </div>
+      </div></div>
     </div>
     <div class="talos-window">
       <div class="talos-window__bar"><Icon name="lucide:scale" aria-hidden="true" /><span class="talos-window__title">verifier · a different instrument</span></div>
-      <div class="talos-terminal talos-terminal--wrap">
+      <div class="talos-window__body"><div class="talos-terminal talos-terminal--wrap">
         <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--dim a a-fade" style={`--d:${T}ms`}>{v.assert}</span>
         <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--cmd"><span class="a a-type" style={`--d:${T + 1000}ms;--t:700ms;--steps:${v.command.length}`}>{v.command}</span></span>
         {v.output.map((l, i) => (
           <span class:list={["talos-terminal__line talos-terminal__line--out a a-fade", l.includes("✗") || / fail$/.test(l) && !/ 0 fail/.test(l) ? "talos-terminal__line--err" : l.includes("✓") ? "talos-terminal__line--ok" : ""]} style={`--d:${outAt + i * 200}ms`}>{l}</span>
         ))}
-      </div>
+      </div></div>
     </div>
   </div>
   <div class="verdict a a-pop" style={`--d:${verdictAt}ms`}>
