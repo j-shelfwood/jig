@@ -6,6 +6,9 @@
 // principles from README.md. Nothing on this page is copied by hand from those files.
 import "@j_shelfwood/talos-ui/talos-data.css";
 import "@j_shelfwood/talos-ui/talos-motion.css";
+import "@j_shelfwood/talos-ui/talos-window.css";
+import "@j_shelfwood/talos-ui/talos-terminal.css";
+import "@j_shelfwood/talos-ui/talos-chip.css";
 import "../styles/scenes.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LinkCard from "@j_shelfwood/talos-ui/astro/LinkCard.astro";
@@ -72,9 +75,9 @@ const { readme } = kit;
       <span class="talos-eyebrow">// Install</span>
       <h2 id="quick-start">Quick start</h2>
     </div>
-    <div class="win talos-chamfer quick">
-      <div class="win__bar"><Icon name="lucide:terminal" aria-hidden="true" /><span>Terminal</span></div>
-      <div class="win__body">{readme.commands.map((c) => <span class="tl tl--cmd"><span>{c}</span></span>)}</div>
+    <div class="talos-window quick">
+      <div class="talos-window__bar"><Icon name="lucide:terminal" aria-hidden="true" /><span class="talos-window__title">Terminal</span></div>
+      <div class="talos-terminal talos-terminal--wrap">{readme.commands.map((c) => <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--cmd"><span>{c}</span></span>)}</div>
     </div>
     <p>Then type:</p>
     <blockquote class="prompt" set:html={readme.prompt} />

@@ -30,8 +30,8 @@ const render = (l: string) => { const m = mdLine(l); return { cls: `md md--${m.k
 ---
 <Scene id="record" steps={[kit.scenes.record.step]}>
   <div class="rgrid">
-    <div class="win pane talos-chamfer">
-      <div class="win__bar"><Icon name="lucide:notebook-text" aria-hidden="true" /><span>{P}/tracker.md</span></div>
+    <div class="talos-window pane">
+      <div class="talos-window__bar"><Icon name="lucide:notebook-text" aria-hidden="true" /><span class="talos-window__title">{P}/tracker.md</span></div>
       <div class="pane__body">
         <VaultTree files={Object.keys(after)} open={`${P}/tracker.md`} fresh={fresh} freshAt={T_DEC} />
         <div class="note">
@@ -50,24 +50,24 @@ const render = (l: string) => { const m = mdLine(l); return { cls: `md md--${m.k
         </div>
       </div>
     </div>
-    <div class="win talos-chamfer a a-fade" style={`--d:${T_DEC}ms`}>
-      <div class="win__bar"><Icon name="lucide:file-plus-2" aria-hidden="true" /><span>{demo.decision.file} · new, never edited</span></div>
+    <div class="talos-window a a-fade" style={`--d:${T_DEC}ms`}>
+      <div class="talos-window__bar"><Icon name="lucide:file-plus-2" aria-hidden="true" /><span class="talos-window__title">{demo.decision.file} · new, never edited</span></div>
       <Note text={after[decisionPath]!} />
     </div>
-    <div class="win talos-chamfer">
-      <div class="win__bar"><Icon name="lucide:file-pen" aria-hidden="true" /><span>{P}/handoff.md · rewritten in place</span></div>
+    <div class="talos-window">
+      <div class="talos-window__bar"><Icon name="lucide:file-pen" aria-hidden="true" /><span class="talos-window__title">{P}/handoff.md · rewritten in place</span></div>
       <div class="swap hand">
         <Note text={before[`${P}/handoff.md`]!} class="a a-out" style={`--d:${T_HAND}ms;--t:300ms`} only={(l) => !l.startsWith(">")} />
         <Note text={after[`${P}/handoff.md`]!} class="a a-fade" style={`--d:${T_HAND + 200}ms;--t:500ms`} only={(l) => !l.startsWith(">")} />
       </div>
     </div>
-    <div class="win term talos-chamfer">
-      <div class="win__bar"><Icon name="lucide:terminal" aria-hidden="true" /><span>vault-lint.ts on the demo vault</span></div>
-      <div class="win__body">
-        <span class="tl tl--cmd"><span>{demo.runs.lintBefore.cmd}</span></span>
-        {lintBefore.map((l) => <span class:list={["tl", l.startsWith("stale") && "tl--bad"]}>{l}</span>)}
-        <span class="tl tl--cmd"><span class="a a-type" style={`--d:${T_LINT}ms;--t:800ms;--steps:${demo.runs.lintAfter.cmd.length}`}>{demo.runs.lintAfter.cmd}</span></span>
-        <span class="tl tl--good a a-fade" style={`--d:${T_LINT + 1000}ms`}>{demo.runs.lintAfter.out}</span>
+    <div class="talos-window">
+      <div class="talos-window__bar"><Icon name="lucide:terminal" aria-hidden="true" /><span class="talos-window__title">vault-lint.ts on the demo vault</span></div>
+      <div class="talos-terminal talos-terminal--wrap">
+        <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--cmd"><span>{demo.runs.lintBefore.cmd}</span></span>
+        {lintBefore.map((l) => <span class:list={["talos-terminal__line talos-terminal__line--out", l.startsWith("stale") && "talos-terminal__line--err"]}>{l}</span>)}
+        <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--cmd"><span class="a a-type" style={`--d:${T_LINT}ms;--t:800ms;--steps:${demo.runs.lintAfter.cmd.length}`}>{demo.runs.lintAfter.cmd}</span></span>
+        <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--ok a a-fade" style={`--d:${T_LINT + 1000}ms`}>{demo.runs.lintAfter.out}</span>
       </div>
     </div>
   </div>

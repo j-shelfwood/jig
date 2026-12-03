@@ -98,64 +98,15 @@
   .scene__text { position: static; }
 }
 
-/* ---- windows: terminal and vault pane ----------------------------------------------------------------- */
-.win {
-  --_edge: var(--talos-edge-subtle);
-  --_fill: hsl(0 0% 4% / 0.92);
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-.win__bar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.85rem;
-  border-bottom: 1px solid var(--talos-edge-subtle);
-  font-family: var(--talos-font-display);
-  font-size: 0.64rem;
-  letter-spacing: var(--talos-tracking-hud-tight);
-  text-transform: uppercase;
-  color: var(--talos-muted-foreground);
-  min-width: 0;
-}
-.win__bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.win__bar svg { width: 0.85rem; height: 0.85rem; flex: none; }
-.win__body {
-  padding: 0.8rem 0.95rem 0.95rem;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.74rem;
-  line-height: 1.6;
-  color: hsl(var(--talos-foreground-hsl) / 0.86);
-  min-width: 0;
-}
-.win__body > * { margin: 0; }
-.tl { display: block; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.6em; }
-.tl--cmd::before { content: "$ "; color: var(--talos-muted-foreground); }
-.tl--cmd { padding-left: 2ch; text-indent: -2ch; }
-.tl--cmd > span.a-type { display: inline-block; max-width: calc(100% - 2ch); vertical-align: top; text-indent: 0; }
-.tl--muted { color: var(--talos-muted-foreground); }
-.tl--hit { color: var(--talos-foreground); }
-.tl--bad { color: hsl(var(--talos-danger-hsl)); }
-.tl--good { color: hsl(var(--talos-success-hsl)); }
-.tl--hl { background: hsl(var(--talos-foreground-hsl) / 0.07); box-shadow: inset 2px 0 0 var(--talos-foreground); margin-inline: -0.5rem; padding-inline: 0.5rem; }
+/* ---- windows: talos-window chrome, talos-terminal transcripts, a vault pane --------------------------- */
+/* The title bar carries a lucide icon before the title; talos sizes neither. */
+.talos-window__bar svg { width: 0.85rem; height: 0.85rem; flex: none; }
+/* A typed command (a-type) clips inside the prompt's hanging indent. */
+.talos-terminal__line--cmd > span.a-type { display: inline-block; max-width: calc(100% - 2ch); vertical-align: top; text-indent: 0; }
 
-/* vault pane: a file tree and a note, Obsidian-like */
+/* vault pane: a talos-tree beside a note, Obsidian-like */
 .pane__body { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); min-width: 0; }
-.pane__tree {
-  border-right: 1px solid var(--talos-edge-subtle);
-  padding: 0.7rem 0.4rem;
-  font-size: 0.7rem;
-  line-height: 1.5;
-  color: var(--talos-muted-foreground);
-  font-family: var(--talos-font-body);
-}
-.pane__tree ul { list-style: none; margin: 0; padding: 0 0 0 0.7rem; }
-.pane__tree > ul { padding-left: 0; }
-.pane__tree li { display: block; }
-.pane__tree .f { display: flex; align-items: center; gap: 0.35rem; padding: 0.08rem 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pane__tree .f svg { width: 0.8rem; height: 0.8rem; flex: none; }
-.pane__tree .f.is-open { color: var(--talos-foreground); background: hsl(var(--talos-foreground-hsl) / 0.07); }
+.pane__side { border-right: 1px solid var(--talos-edge-subtle); padding-block: 0.3rem; min-width: 0; }
 .note { padding: 0.9rem 1.1rem 1.1rem; font-family: var(--talos-font-body); font-size: 0.8rem; line-height: 1.6; min-width: 0; }
 .note__props {
   display: grid;
@@ -198,8 +149,8 @@
 .md .dw { color: var(--talos-foreground); font-weight: 500; }
 .md .meta { color: var(--talos-muted-foreground); white-space: nowrap; }
 .md .wl { color: var(--talos-foreground); border-bottom: 1px dotted var(--talos-edge-strong); }
-.md code, .win__body code {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+.md code, .talos-terminal code {
+  font-family: var(--talos-font-mono);
   font-size: 0.9em;
   padding: 0 0.3em;
   background: var(--talos-surface-2);
@@ -208,29 +159,12 @@
 
 @media (max-width: 640px) {
   .pane__body { grid-template-columns: minmax(0, 1fr); }
-  .pane__tree { display: none; }
+  .pane__side { display: none; }
 }
 
-/* ---- chips, badges, verdicts -------------------------------------------------------------------------- */
-.chip {
-  --_edge: var(--talos-edge-default);
-  --_fill: hsl(0 0% 6% / 0.95);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.6rem;
-  font-family: var(--talos-font-display);
-  font-size: 0.64rem;
-  letter-spacing: var(--talos-tracking-hud-tight);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.chip svg { width: 0.85rem; height: 0.85rem; }
-.chip--solid { --_fill: var(--talos-foreground); --_edge: var(--talos-foreground); color: var(--talos-background); }
-.chip--bad { --_edge: hsl(var(--talos-danger-hsl)); color: hsl(var(--talos-danger-hsl)); --_fill: hsl(var(--talos-danger-hsl) / 0.08); }
-.chip--good { --_edge: hsl(var(--talos-success-hsl)); color: hsl(var(--talos-success-hsl)); --_fill: hsl(var(--talos-success-hsl) / 0.08); }
-.chip--warn { --_edge: hsl(var(--talos-warning-hsl)); color: hsl(var(--talos-warning-hsl)); --_fill: hsl(var(--talos-warning-hsl) / 0.08); }
-.chip--dim { color: var(--talos-muted-foreground); --_edge: var(--talos-edge-subtle); }
+/* ---- chips (talos-chip), labels ------------------------------------------------------------------------ */
+/* lucide icons are stroked: size them, never fill them (talos-chip__icon fills). */
+.talos-chip svg { width: 0.85rem; height: 0.85rem; flex: none; }
 .label {
   font-family: var(--talos-font-display);
   font-size: 0.62rem;
@@ -242,12 +176,10 @@
 .flow svg { width: 1rem; height: 1rem; color: var(--talos-muted-foreground); }
 
 /* ---- page-wide: one code font, visible keyboard focus, tap targets ------------------------------------ */
-code, kbd, samp { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+/* talos 0.13 has no page-wide focus ring and its nav links get a 1px edge outline; keep the house ring. */
+code, kbd, samp { font-family: var(--talos-font-mono); }
 main a:focus-visible, main button:focus-visible, .talos-navbar a:focus-visible {
-  outline: 2px solid var(--talos-foreground);
+  outline: var(--talos-focus-ring-width) solid var(--talos-focus-ring);
   outline-offset: 3px;
 }
 .scene__actions a { display: inline-flex; align-items: center; min-height: 1.5rem; }
-@media (max-width: 640px) {
-  .talos-navbar .talos-nav-link { display: inline-flex; align-items: center; min-height: 1.5rem; }
-}

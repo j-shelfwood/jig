@@ -25,8 +25,8 @@ const T0 = 2000; // line appears
       <p>{r.text}</p>
     </div>
   </div>
-  <div class="win pane talos-chamfer">
-    <div class="win__bar"><Icon name="lucide:notebook-text" aria-hidden="true" /><span>{P}/tracker.md</span></div>
+  <div class="talos-window pane">
+    <div class="talos-window__bar"><Icon name="lucide:notebook-text" aria-hidden="true" /><span class="talos-window__title">{P}/tracker.md</span></div>
     <div class="pane__body">
       <VaultTree files={Object.keys(demo.vault.shaped)} open={`${P}/tracker.md`} />
       <div class="note">
@@ -50,12 +50,12 @@ const T0 = 2000; // line appears
       </div>
     </div>
   </div>
-  <div class="win term talos-chamfer a a-fade" style={`--d:${T0 + 4600}ms`}>
-    <div class="win__bar"><Icon name="lucide:terminal" aria-hidden="true" /><span>agent session · read-only</span></div>
-    <div class="win__body">
-      <span class="tl tl--cmd"><span class="a a-type" style={`--d:${T0 + 4900}ms;--t:900ms;--steps:${demo.runs.queue.cmd.length}`}>{demo.runs.queue.cmd}</span></span>
+  <div class="talos-window a a-fade" style={`--d:${T0 + 4600}ms`}>
+    <div class="talos-window__bar"><Icon name="lucide:terminal" aria-hidden="true" /><span class="talos-window__title">agent session · read-only</span></div>
+    <div class="talos-terminal talos-terminal--wrap">
+      <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--cmd"><span class="a a-type" style={`--d:${T0 + 4900}ms;--t:900ms;--steps:${demo.runs.queue.cmd.length}`}>{demo.runs.queue.cmd}</span></span>
       {queue.map((l, i) => (
-        <span class:list={["tl a a-fade", l.startsWith("#") ? "tl--muted" : "", l.includes(r.task) && "tl--hl"]} style={`--d:${T0 + 6000 + i * 250}ms`}>{l}</span>
+        <span class:list={["talos-terminal__line talos-terminal__line--out a a-fade", l.startsWith("#") ? "talos-terminal__line--dim" : "", l.includes(r.task) && "talos-terminal__line--hl"]} style={`--d:${T0 + 6000 + i * 250}ms`}>{l}</span>
       ))}
     </div>
   </div>

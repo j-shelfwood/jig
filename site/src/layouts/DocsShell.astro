@@ -2,9 +2,12 @@
 // DocsShell: the docs frame over BaseLayout. Sidebar in reading order (docs-nav.ts), the article, a
 // table of contents rail from the page's h2/h3 headings, and prev/next cards. The prose rules below are
 // the talos-ui showcase's docs prose, plus callouts (talos-alert markup from remark-callouts) and mermaid.
+// talos-prose.css is not used: it maps @tailwindcss/typography's .prose (no Tailwind here) and sets
+// sentence-case headings, where these docs keep the uppercase HUD headings.
 import BaseLayout from "./BaseLayout.astro";
 import LinkCard from "@j_shelfwood/talos-ui/astro/LinkCard.astro";
 import "@j_shelfwood/talos-ui/talos-motion.css";
+import "@j_shelfwood/talos-ui/talos-data.css";
 import { docsNav, docsHref } from "../docs-nav";
 
 interface Props {
@@ -187,22 +190,7 @@ const next = at >= 0 && at < docsNav.length - 1 ? docsNav[at + 1] : undefined;
       overflow-wrap: anywhere;
     }
 
-    /* Syntax palette for the talos shiki theme (talos-code-theme.mjs). */
-    .docs-prose {
-      --talos-code-bg: var(--talos-surface-1);
-      --talos-code-fg: hsl(var(--talos-foreground-hsl) / 0.86);
-      --talos-code-comment: hsl(var(--talos-foreground-hsl) / 0.38);
-      --talos-code-punctuation: hsl(var(--talos-foreground-hsl) / 0.45);
-      --talos-code-keyword: hsl(var(--talos-info-hsl) / 0.95);
-      --talos-code-tag: var(--talos-accent);
-      --talos-code-attribute: hsl(var(--talos-accent-hsl) / 0.6);
-      --talos-code-string: hsl(var(--talos-warning-hsl) / 0.9);
-      --talos-code-constant: hsl(var(--talos-danger-hsl) / 0.85);
-      --talos-code-function: var(--talos-text-primary);
-      --talos-code-type: hsl(var(--talos-info-hsl) / 0.75);
-      --talos-code-property: hsl(var(--talos-foreground-hsl) / 0.72);
-      --talos-code-deleted: var(--talos-danger);
-    }
+    /* The syntax palette for the talos shiki theme (talos-code-theme.mjs) is talos-data.css's --talos-code-*. */
 
     /* Fenced code blocks: chamfered frame on the talos chamfer engine (astro.config.mjs adds the classes). */
     .docs-prose pre {

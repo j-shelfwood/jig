@@ -13,16 +13,16 @@ const clusters = kit.demo.runs.clusters;
 const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const T = 2600;
-const badge: Record<string, string> = { deny: "chip--bad", ask: "chip--warn", block: "chip--bad", context: "chip--dim" };
+const badge: Record<string, string> = { deny: "talos-chip--critical", ask: "talos-chip--warning", block: "talos-chip--critical", context: "talos-chip--muted" };
 ---
 <Scene id="retro" steps={[r.step]}>
   <div class="rtgrid">
-    <div class="win talos-chamfer">
-      <div class="win__bar"><Icon name="lucide:activity" aria-hidden="true" /><span>weekly retro · transcripts of the last 30 days</span></div>
-      <div class="win__body">
-        <span class="tl tl--cmd"><span class="a a-type" style={`--d:200ms;--t:900ms;--steps:${clusters.cmd.length}`}>{clusters.cmd}</span></span>
+    <div class="talos-window">
+      <div class="talos-window__bar"><Icon name="lucide:activity" aria-hidden="true" /><span class="talos-window__title">weekly retro · transcripts of the last 30 days</span></div>
+      <div class="talos-terminal talos-terminal--wrap">
+        <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--cmd"><span class="a a-type" style={`--d:200ms;--t:900ms;--steps:${clusters.cmd.length}`}>{clusters.cmd}</span></span>
         {clusters.out.split("\n").map((l, i) => (
-          <span class:list={["tl a a-fade", l.startsWith("#") && "tl--muted", /push/.test(l) && "tl--hl"]} style={`--d:${1300 + i * 250}ms`}>{l}</span>
+          <span class:list={["talos-terminal__line talos-terminal__line--out a a-fade", l.startsWith("#") && "talos-terminal__line--dim", /push/.test(l) && "talos-terminal__line--hl"]} style={`--d:${1300 + i * 250}ms`}>{l}</span>
         ))}
       </div>
     </div>
@@ -34,17 +34,17 @@ const badge: Record<string, string> = { deny: "chip--bad", ask: "chip--warn", bl
       <p class="fix__test a a-fade" style={`--d:${T + 900}ms`}><Icon name="lucide:check" aria-hidden="true" /><code>{r.fix.tests}</code></p>
     </div>
   </div>
-  <div class="win talos-chamfer" id="guardrails">
-    <div class="win__bar"><Icon name="lucide:shield-alert" aria-hidden="true" /><span>next session · the hooks answer before the tool runs</span></div>
-    <div class="win__body">
+  <div class="talos-window" id="guardrails">
+    <div class="talos-window__bar"><Icon name="lucide:shield-alert" aria-hidden="true" /><span class="talos-window__title">next session · the hooks answer before the tool runs</span></div>
+    <div class="talos-terminal talos-terminal--wrap">
       {r.blocks.map((b, i) => {
         const t = T + 1800 + i * 2200;
         return (
           <div class="blk">
-            <span class="tl tool a a-fade" style={`--d:${t}ms`}>● {b.call}</span>
-            <span class="tl a a-fade" style={`--d:${t + 700}ms`}>  ⎿ <span class={`chip talos-chamfer talos-chamfer--flag ${badge[b.run.decision] ?? "chip--dim"}`}>{b.run.decision}</span> <span class="tl--muted">{b.event} hook {b.run.hook}.sh</span></span>
-            <span class="tl reason a a-fade" style={`--d:${t + 1100}ms`}>{b.run.reason}</span>
-            <span class="tl tl--muted reason a a-fade" style={`--d:${t + 1500}ms`}>✓ {b.tests}</span>
+            <span class="talos-terminal__line talos-terminal__line--out tool a a-fade" style={`--d:${t}ms`}>● {b.call}</span>
+            <span class="talos-terminal__line talos-terminal__line--out a a-fade" style={`--d:${t + 700}ms`}>  ⎿ <span class={`talos-chip ${badge[b.run.decision] ?? "talos-chip--muted"}`}><span class="talos-chip__kind">{b.run.decision}</span></span> <span class="talos-terminal__line--dim">{b.event} hook {b.run.hook}.sh</span></span>
+            <span class="talos-terminal__line talos-terminal__line--out reason a a-fade" style={`--d:${t + 1100}ms`}>{b.run.reason}</span>
+            <span class="talos-terminal__line talos-terminal__line--out talos-terminal__line--dim reason a a-fade" style={`--d:${t + 1500}ms`}>✓ {b.tests}</span>
           </div>
         );
       })}
@@ -60,7 +60,7 @@ const badge: Record<string, string> = { deny: "chip--bad", ask: "chip--warn", bl
             <tr>
               <td><code>{h.name}</code><span class="hooks__what">{cap(h.what)}</span></td>
               <td>{h.event}{h.matcher && <span class="hooks__m" set:html={escapeHtml(h.matcher).replaceAll("|", "|<wbr>")} />}</td>
-              <td>{h.decisions.map((d) => <span class={`chip talos-chamfer talos-chamfer--flag ${badge[d] ?? "chip--dim"}`}>{d}</span>)}</td>
+              <td>{h.decisions.map((d) => <span class={`talos-chip ${badge[d] ?? "talos-chip--muted"}`}><span class="talos-chip__kind">{d}</span></span>)}</td>
               <td class="hooks__why">{cap(h.why)}</td>
             </tr>
           ))}
@@ -95,7 +95,7 @@ const badge: Record<string, string> = { deny: "chip--bad", ask: "chip--warn", bl
   .hooks__what, .hooks__m { display: block; margin-top: 0.2rem; color: var(--talos-muted-foreground); font-size: 0.72rem; }
   .hooks__m { font-family: ui-monospace, Menlo, monospace; font-size: 0.66rem; overflow-wrap: break-word; }
   .hooks__why { color: hsl(var(--talos-foreground-hsl) / 0.78); }
-  td .chip { margin: 0 0.25rem 0.25rem 0; }
+  td .talos-chip { margin: 0 0.25rem 0.25rem 0; }
   @media (max-width: 640px) {
     table { min-width: 0; }
     thead { display: none; }
