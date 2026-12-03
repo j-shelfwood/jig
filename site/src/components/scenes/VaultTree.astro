@@ -1,7 +1,6 @@
 ---
 // VaultTree: the file tree of the demo vault in a pane, from the generated file list. `open` marks the
 // note shown beside it; `fresh` files fade in at `freshAt` ms (a note the scene creates).
-import { Icon } from "astro-icon/components";
 interface Props { files: string[]; open: string; fresh?: string[]; freshAt?: number }
 const { files, open, fresh = [], freshAt = 0 } = Astro.props;
 type Dir = { name: string; dirs: Dir[]; files: string[] };
@@ -17,19 +16,19 @@ for (const f of [...files].sort()) {
   d.files.push(f);
 }
 ---
-<nav class="pane__tree" aria-label="Demo vault files">
-  <ul>
+<nav class="pane__side" aria-label="Demo vault files">
+  <ul class="talos-tree">
     {(function walk(d: Dir): any {
       return [
         ...d.dirs.map((x) => (
           <li>
-            <span class="f"><Icon name="lucide:folder-open" aria-hidden="true" />{x.name}</span>
+            <span class="talos-tree__dir">{x.name}</span>
             <ul>{walk(x)}</ul>
           </li>
         )),
         ...d.files.map((f) => (
           <li class:list={[fresh.includes(f) && "a a-fade"]} style={fresh.includes(f) ? `--d:${freshAt}ms` : undefined}>
-            <span class:list={["f", f === open && "is-open"]}><Icon name="lucide:file-text" aria-hidden="true" />{f.split("/").pop()!.replace(/\.md$/, "")}</span>
+            <span class="talos-tree__file" aria-current={f === open ? "true" : undefined}>{f.split("/").pop()!.replace(/\.md$/, "")}</span>
           </li>
         )),
       ];

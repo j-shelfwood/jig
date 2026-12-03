@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@iconify-json/lucide": "1.2.158",
-    "@j_shelfwood/talos-ui": "0.12.1",
+    "@j_shelfwood/talos-ui": "0.13.0",
     "astro": "5.18.2",
     "astro-icon": "1.2.0",
     "github-slugger": "2.0.0",
