@@ -28,7 +28,7 @@ const { size = 22, class: className } = Astro.props;
   .jig-brand__word {
     font-family: var(--talos-font-display);
     font-weight: 500;
-    font-size: 0.95rem;
+    font-size: calc(0.95rem * var(--talos-type-scale));
     text-transform: uppercase;
     letter-spacing: var(--talos-tracking-hud);
     margin-right: calc(-1 * var(--talos-tracking-hud));

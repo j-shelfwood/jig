@@ -59,27 +59,27 @@
   scroll-margin-top: calc(var(--site-nav-h) + 1rem);
 }
 .scene__text { position: sticky; top: calc(var(--site-nav-h) + 1.5rem); display: grid; gap: 0.9rem; }
-.scene__text h2 { font-size: clamp(1.25rem, 2.4vw, 1.7rem); }
+.scene__text h2 { font-size: calc(clamp(1.25rem, 2.4vw, 1.7rem) * var(--talos-type-scale)); }
 .scene__text p { margin: 0; }
 .scene__stage { min-width: 0; display: grid; gap: 1rem; }
-.scene__meta { margin: 0; display: grid; gap: 0.5rem; font-size: 0.85rem; }
+.scene__meta { margin: 0; display: grid; gap: 0.5rem; font-size: var(--talos-text-base); }
 .scene__meta div { display: grid; gap: 0.1rem; }
 .scene__meta dt {
   font-family: var(--talos-font-display);
-  font-size: 0.62rem;
+  font-size: var(--talos-text-2xs);
   letter-spacing: var(--talos-tracking-hud);
   text-transform: uppercase;
   color: var(--talos-muted-foreground);
 }
 .scene__meta dd { margin: 0; color: hsl(var(--talos-foreground-hsl) / 0.82); }
-.scene__actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; font-size: 0.8rem; }
+.scene__actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; font-size: var(--talos-text-sm); }
 .replay {
   display: none;
   align-items: center;
   gap: 0.4rem;
   font: inherit;
   font-family: var(--talos-font-display);
-  font-size: 0.68rem;
+  font-size: var(--talos-text-xs);
   letter-spacing: var(--talos-tracking-hud-tight);
   text-transform: uppercase;
   color: var(--talos-muted-foreground);
@@ -107,12 +107,12 @@
 /* vault pane: a talos-tree beside a note, Obsidian-like */
 .pane__body { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); min-width: 0; }
 .pane__side { border-right: 1px solid var(--talos-edge-subtle); padding-block: 0.3rem; min-width: 0; }
-.note { padding: 0.9rem 1.1rem 1.1rem; font-family: var(--talos-font-body); font-size: 0.8rem; line-height: 1.6; min-width: 0; }
+.note { padding: 0.9rem 1.1rem 1.1rem; font-family: var(--talos-font-body); font-size: var(--talos-text-sm); line-height: 1.6; min-width: 0; }
 .note__props {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 0.1rem 0.9rem;
-  font-size: 0.7rem;
+  font-size: var(--talos-text-xs);
   color: var(--talos-muted-foreground);
   padding-bottom: 0.6rem;
   margin-bottom: 0.6rem;
@@ -120,11 +120,11 @@
 }
 .note__props dd { margin: 0; color: hsl(var(--talos-foreground-hsl) / 0.8); overflow-wrap: anywhere; }
 .md { display: block; overflow-wrap: anywhere; }
-.md--h1 { font-family: var(--talos-font-display); font-weight: 400; font-size: 0.95rem; letter-spacing: 0.04em; margin: 0.1rem 0 0.4rem; }
-.md--h2 { font-family: var(--talos-font-display); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0.7rem 0 0.2rem; color: var(--talos-muted-foreground); }
-.md--p { color: var(--talos-muted-foreground); font-size: 0.74rem; }
+.md--h1 { font-family: var(--talos-font-display); font-weight: 400; font-size: calc(0.95rem * var(--talos-type-scale)); letter-spacing: 0.04em; margin: 0.1rem 0 0.4rem; }
+.md--h2 { font-family: var(--talos-font-display); font-weight: 400; font-size: var(--talos-text-sm); letter-spacing: 0.08em; text-transform: uppercase; margin: 0.7rem 0 0.2rem; color: var(--talos-muted-foreground); }
+.md--p { color: var(--talos-muted-foreground); font-size: calc(0.74rem * var(--talos-type-scale)); }
 .md--task { padding-left: 1.45rem; text-indent: -1.45rem; }
-.md--quote { border-left: 2px solid var(--talos-edge-default); padding-left: 0.6rem; color: var(--talos-muted-foreground); font-size: 0.72rem; }
+.md--quote { border-left: 2px solid var(--talos-edge-default); padding-left: 0.6rem; color: var(--talos-muted-foreground); font-size: var(--talos-text-xs); }
 .md .cb {
   display: inline-grid;
   place-items: center;
@@ -167,7 +167,7 @@
 .talos-chip svg { width: 0.85rem; height: 0.85rem; flex: none; }
 .label {
   font-family: var(--talos-font-display);
-  font-size: 0.62rem;
+  font-size: var(--talos-text-2xs);
   letter-spacing: var(--talos-tracking-hud);
   text-transform: uppercase;
   color: var(--talos-muted-foreground);

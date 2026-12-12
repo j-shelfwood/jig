@@ -55,20 +55,20 @@ const pick = 2600;
   @media (max-width: 1000px) { .dgrid { grid-template-columns: minmax(0, 1fr); } }
   .dialog { --_edge: var(--talos-edge-strong); --_fill: hsl(0 0% 5% / 0.96); padding: 1rem 1.1rem; display: grid; gap: 0.75rem; }
   .dialog__head { display: flex; justify-content: space-between; align-items: center; }
-  .dialog__q { margin: 0; font-family: var(--talos-font-body); font-size: 1rem; font-weight: 500; color: var(--talos-foreground); }
+  .dialog__q { margin: 0; font-family: var(--talos-font-body); font-size: var(--talos-text-md); font-weight: 500; color: var(--talos-foreground); }
   .opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
   .opt { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: start; padding: 0.55rem 0.6rem; border: 1px solid transparent; }
   .opt--rec { border-color: var(--talos-edge-strong); background: hsl(var(--talos-foreground-hsl) / 0.05); }
-  .opt__n { font-family: var(--talos-font-display); font-size: 0.75rem; color: var(--talos-muted-foreground); padding-top: 0.1rem; }
-  .opt__label { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-family: var(--talos-font-body); font-size: 0.86rem; color: var(--talos-foreground); }
-  .opt__desc { display: block; margin-top: 0.2rem; font-family: var(--talos-font-body); font-size: 0.76rem; line-height: 1.45; color: var(--talos-muted-foreground); }
+  .opt__n { font-family: var(--talos-font-display); font-size: calc(0.75rem * var(--talos-type-scale)); color: var(--talos-muted-foreground); padding-top: 0.1rem; }
+  .opt__label { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-family: var(--talos-font-body); font-size: calc(0.86rem * var(--talos-type-scale)); color: var(--talos-foreground); }
+  .opt__desc { display: block; margin-top: 0.2rem; font-family: var(--talos-font-body); font-size: calc(0.76rem * var(--talos-type-scale)); line-height: 1.45; color: var(--talos-muted-foreground); }
   .opt--rec .opt__desc { color: hsl(var(--talos-foreground-hsl) / 0.78); }
   .rec { padding: 0.12rem 0.45rem; }
-  .rec .talos-chip__kind { font-size: 0.55rem; }
+  .rec .talos-chip__kind { font-size: calc(0.55rem * var(--talos-type-scale)); }
   .opt__sel { display: grid; place-items: center; width: 1.3rem; height: 1.3rem; background: var(--talos-foreground); color: var(--talos-background); }
   .opt__sel :global(svg) { width: 0.9rem; height: 0.9rem; }
-  .dialog__foot { display: flex; gap: 0.6rem; align-items: center; font-size: 0.72rem; color: var(--talos-muted-foreground); }
-  kbd { font-family: ui-monospace, Menlo, monospace; font-size: 0.7rem; padding: 0.15rem 0.45rem; border: 1px solid var(--talos-edge-strong); border-radius: var(--talos-radius-sm); color: var(--talos-foreground); }
+  .dialog__foot { display: flex; gap: 0.6rem; align-items: center; font-size: var(--talos-text-xs); color: var(--talos-muted-foreground); }
+  kbd { font-family: ui-monospace, Menlo, monospace; font-size: var(--talos-text-xs); padding: 0.15rem 0.45rem; border: 1px solid var(--talos-edge-strong); border-radius: var(--talos-radius-sm); color: var(--talos-foreground); }
   .side { display: grid; gap: 0.9rem; }
   .asked { display: grid; gap: 0.5rem; }
   .asked p { margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }

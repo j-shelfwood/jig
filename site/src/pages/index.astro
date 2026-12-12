@@ -129,7 +129,7 @@ const { readme } = kit;
   }
   .hero__text { gap: 1.2rem; }
   .hero__title {
-    font-size: clamp(2rem, 5.2vw, 3.9rem);
+    font-size: calc(clamp(2rem, 5.2vw, 3.9rem) * var(--talos-type-scale));
     line-height: 1.05;
     letter-spacing: 0.06em;
     overflow-wrap: break-word;
@@ -139,11 +139,11 @@ const { readme } = kit;
     margin: 0;
     max-width: 58ch;
     font-family: var(--talos-font-body);
-    font-size: clamp(1rem, 1.4vw, 1.12rem);
+    font-size: calc(clamp(1rem, 1.4vw, 1.12rem) * var(--talos-type-scale));
     line-height: 1.65;
     color: hsl(var(--talos-foreground-hsl) / 0.86);
   }
-  .hero__note { margin: 0; font-family: var(--talos-font-body); font-size: 0.88rem; line-height: 1.55; max-width: 58ch; }
+  .hero__note { margin: 0; font-family: var(--talos-font-body); font-size: var(--talos-text-base); line-height: 1.55; max-width: 58ch; }
   .hero__actions { margin-top: 0.5rem; }
   @media (max-width: 860px) {
     .hero { grid-template-columns: minmax(0, 1fr); padding-block: 1.5rem 0.5rem; }
@@ -160,13 +160,13 @@ const { readme } = kit;
   }
   .counts a { display: grid; gap: 0.2rem; text-decoration: none; color: inherit; }
   .counts a:focus-visible { outline: 2px solid var(--talos-foreground); outline-offset: 4px; }
-  .counts__n { font-family: var(--talos-font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 300; line-height: 1; }
-  .counts__l { font-family: var(--talos-font-display); font-size: 0.64rem; letter-spacing: var(--talos-tracking-hud); text-transform: uppercase; color: var(--talos-muted-foreground); }
+  .counts__n { font-family: var(--talos-font-display); font-size: calc(clamp(1.6rem, 3vw, 2.2rem) * var(--talos-type-scale)); font-weight: 300; line-height: 1; }
+  .counts__l { font-family: var(--talos-font-display); font-size: var(--talos-text-2xs); letter-spacing: var(--talos-tracking-hud); text-transform: uppercase; color: var(--talos-muted-foreground); }
   .counts a:hover .counts__l { color: var(--talos-foreground); }
 
   .block { margin-block: 5rem; }
   .block__head { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
-  .block h2 { font-size: clamp(1.3rem, 2.6vw, 1.8rem); }
+  .block h2 { font-size: calc(clamp(1.3rem, 2.6vw, 1.8rem) * var(--talos-type-scale)); }
   .block p, .principles li {
     font-family: var(--talos-font-body);
     line-height: 1.65;

@@ -108,11 +108,11 @@ const next = at >= 0 && at < docsNav.length - 1 ? docsNav[at + 1] : undefined;
       text-transform: uppercase;
       letter-spacing: var(--talos-tracking-hud);
       margin: 0;
-      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-size: calc(clamp(1.6rem, 3.5vw, 2.6rem) * var(--talos-type-scale));
       line-height: 1.1;
       overflow-wrap: anywhere;
     }
-    .docs-lede { max-width: 60ch; font-size: 1.02rem; margin: 0; }
+    .docs-lede { max-width: 60ch; font-size: var(--talos-text-md); margin: 0; }
 
     .docs-toc { padding: 1.5rem 0.75rem; border-left: 1px solid var(--talos-edge-subtle); }
     .docs-toc ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
@@ -121,7 +121,7 @@ const next = at >= 0 && at < docsNav.length - 1 ? docsNav[at + 1] : undefined;
     .docs-toc a {
       display: block;
       padding: 0.3rem 0.75rem;
-      font-size: 0.78rem;
+      font-size: var(--talos-text-sm);
       line-height: 1.4;
       color: var(--talos-text-secondary);
       text-decoration: none;
@@ -169,8 +169,8 @@ const next = at >= 0 && at < docsNav.length - 1 ? docsNav[at + 1] : undefined;
       color: var(--talos-text-primary);
       margin-top: 2.75rem;
     }
-    .docs-prose h2 { font-size: 1.15rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--talos-edge-subtle); }
-    .docs-prose h3 { font-size: 1rem; }
+    .docs-prose h2 { font-size: calc(1.15rem * var(--talos-type-scale)); padding-bottom: 0.5rem; border-bottom: 1px solid var(--talos-edge-subtle); }
+    .docs-prose h3 { font-size: var(--talos-text-md); }
     .docs-prose a {
       color: var(--talos-accent);
       text-decoration: none;
@@ -196,7 +196,7 @@ const next = at >= 0 && at < docsNav.length - 1 ? docsNav[at + 1] : undefined;
     .docs-prose pre {
       --_fill: var(--talos-surface-1);
       font-family: var(--talos-font-mono, ui-monospace, monospace);
-      font-size: 0.85rem;
+      font-size: calc(0.85rem * var(--talos-type-scale));
       line-height: 1.6;
       padding: 1.1rem 1.25rem;
       overflow-x: auto;
@@ -219,7 +219,7 @@ const next = at >= 0 && at < docsNav.length - 1 ? docsNav[at + 1] : undefined;
       max-width: 100%;
       overflow-x: auto;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: var(--talos-text-base);
     }
     .docs-prose th {
       text-align: left;
@@ -227,7 +227,7 @@ const next = at >= 0 && at < docsNav.length - 1 ? docsNav[at + 1] : undefined;
       font-weight: 400;
       text-transform: uppercase;
       letter-spacing: var(--talos-tracking-hud-tight);
-      font-size: 0.72rem;
+      font-size: var(--talos-text-xs);
       color: var(--talos-text-tertiary);
       padding: 0.6rem 0.9rem;
       border-bottom: 1px solid var(--talos-edge-strong);
@@ -258,7 +258,7 @@ const next = at >= 0 && at < docsNav.length - 1 ? docsNav[at + 1] : undefined;
     .docs-prose .callout { margin-block: 1.75rem; }
     .docs-prose .callout .talos-alert__body > * { margin: 0; }
     .docs-prose .callout .talos-alert__body > * + * { margin-top: 0.6rem; }
-    .docs-prose .callout :is(p, li) { font-size: 0.92rem; line-height: 1.6; color: var(--talos-text-secondary); }
+    .docs-prose .callout :is(p, li) { font-size: var(--talos-text-base); line-height: 1.6; color: var(--talos-text-secondary); }
     .docs-prose .callout :is(ul, ol) { padding-left: 1.1rem; }
 
     /* Mermaid: the diagram replaces its <pre> once rendered (src/scripts/mermaid.ts). */
