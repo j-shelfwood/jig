@@ -53,10 +53,10 @@ const verdictAt = outAt + v.output.length * 200 + 400;
   .vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.8rem; }
   .claim { margin: 0 -0.4rem; padding: 0 0.4rem; color: var(--talos-foreground); box-shadow: inset 2px 0 0 var(--talos-foreground); }
   .verdict { display: flex; gap: 0.9rem; align-items: center; flex-wrap: wrap; }
-  .verdict p { margin: 0; font-family: var(--talos-font-body); font-size: 0.88rem; flex: 1 1 16rem; }
+  .verdict p { margin: 0; font-family: var(--talos-font-body); font-size: var(--talos-text-base); flex: 1 1 16rem; }
   .stamp { padding: 0.45rem 0.9rem; }
-  .stamp .talos-chip__kind { font-size: 0.85rem; }
-  .rerun { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; font-size: 0.78rem; }
-  .rerun code { font-size: 0.75rem; }
+  .stamp .talos-chip__kind { font-size: calc(0.85rem * var(--talos-type-scale)); }
+  .rerun { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; font-size: var(--talos-text-sm); }
+  .rerun code { font-size: calc(0.75rem * var(--talos-type-scale)); }
   .vocab { margin: 0; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
 </style>
